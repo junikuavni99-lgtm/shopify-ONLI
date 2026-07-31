@@ -1,0 +1,52 @@
+<section class="section">
+  <div class="container">
+    <div class="head-row">
+      <div>
+        <span class="label">{{ section.settings.eyebrow }}</span>
+        <h2>{{ blog.title }}</h2>
+      </div>
+      <span class="muted">{{ blog.articles_count }} articles</span>
+    </div>
+
+    {%- paginate blog.articles by section.settings.posts_per_page -%}
+      {%- if blog.articles.size == 0 -%}
+        <p class="center muted">No articles yet</p>
+      {%- else -%}
+        <div class="grid grid--4">
+          {%- for article in blog.articles -%}
+            <a class="card" href="{{ article.url }}" data-reveal>
+              <div class="card__media">
+                {%- if article.image -%}
+                  <img src="{{ article.image | image_url: width: 600 }}"
+                       alt="{{ article.image.alt | default: article.title | escape }}"
+                       width="600" height="600" loading="lazy">
+                {%- endif -%}
+              </div>
+              <div class="card__body">
+                <h3 class="card__title">{{ article.title }}</h3>
+                {%- if section.settings.show_date -%}
+                  <small class="muted">{{ article.published_at | date: format: 'date' }}</small>
+                {%- endif -%}
+                <p class="card__desc">{{ article.excerpt_or_content | strip_html | truncate: 110 }}</p>
+              </div>
+            </a>
+          {%- endfor -%}
+        </div>
+        {%- if paginate.pages > 1 -%}
+          <div class="pagination">{{ paginate | default_pagination }}</div>
+        {%- endif -%}
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Blog posts",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Journal" },
+    { "type": "checkbox", "id": "show_date", "label": "Show date", "default": true },
+    { "type": "range", "id": "posts_per_page", "label": "Posts per page", "min": 4, "max": 24, "step": 4, "default": 12 }
+  ]
+}
+{% endschema %}

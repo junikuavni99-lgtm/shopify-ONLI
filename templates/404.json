@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-404",
+      "settings": {
+        "eyebrow": "404",
+        "heading": "This page ran off with a tennis ball",
+        "text": "The page you were looking for could not be found.",
+        "button_label": "Back home"
+      }
+    }
+  },
+  "order": ["main"]
+}
